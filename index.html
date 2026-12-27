@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#12060f" />
     <title>ゲームの試作</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-wYEzY3Ss.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D21LNe4R.css">
+    <script type="module" crossorigin src="./assets/index-BqXtJtr-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9l-tMd5.css">
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" /><stop offset=".42" stop-color="#ffe09a" /><stop offset=".62" stop-color="#dc9b41" /><stop offset="1" stop-color="#ffd98a" /></linearGradient><linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa8" /><stop offset=".4" stop-color="#ee2c4e" /><stop offset="1" stop-color="#7c0a24" /></linearGradient></defs></svg>
@@ -19,6 +19,7 @@
       <div id="top">
         <button id="back" aria-label="戻る"></button>
         <div id="score"><span id="value" class="gold">0</span><span id="unit"></span><div id="note"></div><div id="hearts" role="img" hidden></div></div>
+        <button id="sound" hidden></button>
       </div>
       <div id="meter" hidden></div>
       <div id="banner" role="status" hidden><div class="rule"><span id="banner-over"></span></div><b id="banner-title" class="gold"></b><p id="banner-text"></p></div>
@@ -65,7 +66,7 @@
         <button class="choice" data-go="dragon"><b>龍と風鈴</b><span class="best" id="best-dragon"></span></button>
         <button class="choice" data-go="star"><b>ひとつぶの星</b><span class="best" id="best-star"></span></button>
       </div>
-      <p class="hint">音が出ないときは、消音モードと音量を確かめてください。</p>
+      <p class="hint">曲が流れます。遊んでいるとき、右上のボタンで消せます。<br />音が出ないときは、消音モードと音量を確かめてください。</p>
       <div class="links"><button class="minor" data-go="bench">描画方式の速度比較</button><a href="./licenses.txt">使用ソフトの著作権表示</a></div>
     </div></main>
     <main id="bench" hidden></main>
