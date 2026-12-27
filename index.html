@@ -8,13 +8,22 @@
     <title>バレットカーテン</title>
     <meta name="description" content="敵の弾をマントでさらい、まとめて投げ返す、夜の劇場のアクションゲーム。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236a1024'/%3E%3Cpath d='M16 4 19 13 28 16 19 19 16 28 13 19 4 16 13 13Z' fill='%23ffd36a'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CgrKA0Of.js"></script>
+    <script>
+      // 読み込めないときに、何も起きないまま待たせない。ほかの処理が届かなくても動くよう、ここに直接書く
+      window.__fail = function (text) {
+        var show = function () { document.getElementById('fail-text').innerText = text; document.getElementById('fail').hidden = false; document.getElementById('fail-reload').onclick = function () { location.reload(); }; };
+        if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show); else show();
+      };
+      addEventListener('error', function (e) { var t = e.target; if (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'stylesheet'))) window.__fail('読み込めませんでした。\n通信を確かめて、もう一度お試しください。'); }, true);
+      setTimeout(function () { if (!(window.__game && window.__game.ready) && !/bench/.test(location.hash)) window.__fail('読み込みに時間がかかっています。\n通信のよい所で、もう一度お試しください。'); }, 60000);
+    </script>
+    <script type="module" crossorigin src="./assets/index-CJ1VHOue.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three.core-CPfOPH_s.js">
     <link rel="modulepreload" crossorigin href="./assets/three.module-BXGR6UeT.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-D1xNTJ-1.js">
     <link rel="modulepreload" crossorigin href="./assets/capeSave-BykvKa-3.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-Tajvzt7p.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DFc2gpcn.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-6o8Pf1W9.css">
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" /><stop offset=".42" stop-color="#ffe09a" /><stop offset=".62" stop-color="#dc9b41" /><stop offset="1" stop-color="#ffd98a" /></linearGradient><linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa8" /><stop offset=".4" stop-color="#ee2c4e" /><stop offset="1" stop-color="#7c0a24" /></linearGradient></defs></svg>
@@ -22,6 +31,7 @@
     <div id="hud" hidden>
       <div id="track"><div id="progress"></div></div>
       <div id="lamps" aria-hidden="true" hidden></div>
+      <div id="boss" role="img" hidden><b id="boss-name"></b><div id="boss-track"><div id="boss-rate"></div><i></i><i></i></div></div>
       <div id="top">
         <button id="back" aria-label="戻る"></button>
         <div id="score"><span id="value" class="gold">0</span><span id="unit"></span><div id="note"></div><div id="hearts" role="img" hidden></div></div>
@@ -37,14 +47,14 @@
         <div id="gauge-box"><span id="gauge-icon"></span><div id="gauge-track"><div id="gauge"></div></div><div id="gauge-label"></div></div>
       </div>
     </div>
-    <main id="menu" class="front" hidden><div>
+    <main id="menu" class="front"><div>
       <h1 aria-label="バレットカーテン"><span class="latin" aria-hidden="true">BULLET CURTAIN</span><span class="logo" aria-hidden="true">
         <svg viewBox="0 0 400 210" preserveAspectRatio="none"><defs><linearGradient id="cloth" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#7c0f2a" /><stop offset=".3" stop-color="#d8213f" /><stop offset=".55" stop-color="#8e1230" /><stop offset=".8" stop-color="#e0304a" /><stop offset="1" stop-color="#7c0f2a" /></linearGradient></defs><path d="M6 122C70 78 128 96 196 108S330 118 396 60C384 104 392 140 372 182C318 206 256 176 190 178S66 206 22 176C30 156 18 140 6 122Z" fill="url(#cloth)" stroke="#f4c76a" stroke-width="3" /><path d="M20 128C78 90 130 106 194 118S322 128 384 82M34 170C80 192 132 166 192 166S312 190 364 174" fill="none" stroke="#f4c76a" stroke-width="1.2" opacity=".7" /></svg>
         <span class="word"><i>ハレット</i><b class="gold">ハレット</b><s></s><s></s></span><span class="word"><i>カーテン</i><b class="gold">カーテン</b></span></span></h1>
       <p class="lead">敵の弾をマントでさらい、まとめて投げ返せ</p>
-      <button id="start" class="main" data-go="cape">開演</button>
-      <div class="row"><button id="title-shop" class="sub" hidden>楽屋で支度</button><button id="title-lesson" class="sub" hidden>チュートリアル</button><span class="best" id="best-cape"></span></div>
-      <p class="hint">曲が流れます<a href="./licenses.txt">使用ソフトの著作権表示</a></p>
+      <button id="start" class="main" data-go="cape" disabled>準備中…</button>
+      <div class="row"><button id="title-shop" class="sub" hidden>楽屋で支度</button><button id="title-lesson" class="sub" hidden>チュートリアル</button></div>
+      <p class="hint"><span class="best" id="best-cape"></span><span class="tune">曲が流れます</span><a href="./licenses.txt">使用ソフトの著作権表示</a></p>
     </div></main>
     <section id="choice-panel" aria-label="能力の選択" hidden><div><h2 id="choice-title" class="rule"></h2><div id="choice-list"></div></div></section>
     <section id="lesson-end" aria-label="チュートリアルの終わり" hidden><div>
@@ -67,7 +77,7 @@
       <p id="result-tip"></p>
       <button id="again" class="main">もう一度</button>
       <button id="to-shop" class="sub plate" hidden></button>
-      <button id="to-menu" class="quiet">メニューへ</button>
+      <button id="to-menu" class="quiet">タイトルへ戻る</button>
       <p id="result-fps"></p>
     </div></section>
     <section id="shop-panel" aria-label="楽屋" hidden><div>
@@ -83,6 +93,14 @@
       <p>2つの能力を両方持ち、段階の合計が3になると生まれます。</p>
       <ul id="combo-list"></ul>
     </div></section>
+    <section id="pause-panel" aria-label="一時停止" hidden><div>
+      <h2 class="rule">ひと休み</h2>
+      <p id="pause-text"></p>
+      <button id="resume" class="main">続ける</button>
+      <button id="quit" class="sub plate">やめてタイトルへ戻る</button>
+    </div></section>
+    <div id="rotate"><p>スマホを縦にしてください</p></div>
+    <section id="fail" role="alert" hidden><div><p id="fail-text"></p><button id="fail-reload" class="main">読み込み直す</button></div></section>
     <main id="bench" hidden></main>
   </body>
 </html>
