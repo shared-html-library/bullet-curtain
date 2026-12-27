@@ -8,8 +8,8 @@
     <title>バレットカーテン</title>
     <meta name="description" content="敵の弾をマントでさらい、まとめて投げ返す、夜の劇場のアクションゲーム。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236a1024'/%3E%3Cpath d='M16 4 19 13 28 16 19 19 16 28 13 19 4 16 13 13Z' fill='%23ffd36a'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-70YBzUN1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DZ-uvwfn.css">
+    <script type="module" crossorigin src="./assets/index-CMtdrxMV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CgvBw0PX.css">
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" /><stop offset=".42" stop-color="#ffe09a" /><stop offset=".62" stop-color="#dc9b41" /><stop offset="1" stop-color="#ffd98a" /></linearGradient><linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa8" /><stop offset=".4" stop-color="#ee2c4e" /><stop offset="1" stop-color="#7c0a24" /></linearGradient></defs></svg>
@@ -24,6 +24,9 @@
       </div>
       <div id="meter" hidden></div>
       <div id="banner" role="status" hidden><div class="rule"><span id="banner-over"></span></div><b id="banner-title" class="gold"></b><p id="banner-text"></p></div>
+      <button id="skip" hidden>稽古をとばす</button>
+      <div id="guide" class="plate" role="status" hidden><div class="rule"><small id="guide-step"></small></div><b id="guide-title" class="gold"></b><p id="guide-text"></p><div id="guide-track"><div id="guide-bar"></div></div></div>
+      <div id="finger" aria-hidden="true" hidden><i></i></div>
       <div id="foot">
         <div id="message" role="status"></div>
         <div id="gauge-box"><span id="gauge-icon"></span><div id="gauge-track"><div id="gauge"></div></div><div id="gauge-label"></div></div>
@@ -35,10 +38,19 @@
         <span class="word"><i>ハレット</i><b class="gold">ハレット</b><s></s><s></s></span><span class="word"><i>カーテン</i><b class="gold">カーテン</b></span></span></h1>
       <p class="lead">敵の弾をマントでさらい、まとめて投げ返せ</p>
       <button id="start" class="main" data-go="cape">開演</button>
-      <div class="row"><button id="title-shop" class="sub" hidden>楽屋で支度する</button><span class="best" id="best-cape"></span></div>
+      <div class="row"><button id="title-shop" class="sub" hidden>楽屋で支度</button><button id="title-lesson" class="sub" hidden>稽古</button><span class="best" id="best-cape"></span></div>
       <p class="hint">曲が流れます<a href="./licenses.txt">使用ソフトの著作権表示</a></p>
     </div></main>
     <section id="choice-panel" aria-label="能力の選択" hidden><div><h2 id="choice-title" class="rule"></h2><div id="choice-list"></div></div></section>
+    <section id="lesson-end" aria-label="稽古の終わり" hidden><div>
+      <h2 class="rule">稽古はこれまで</h2>
+      <ul>
+        <li><span class="mark" data-icon="heart"></span><p><b>体力はハート5つ</b>弾や敵に当たると1つ減り、ためた弾も失う</p></li>
+        <li><span class="mark" data-icon="blast"></span><p><b>危ないときは、早めに指を離す</b>投げ返すと、周りの弾も消える</p></li>
+        <li><span class="mark" data-icon="bag"></span><p><b>ためるほど、強く、高得点</b>欲張るか、今投げるかを見極める</p></li>
+      </ul>
+      <button id="lesson-go" class="main">本番の幕を開ける</button>
+    </div></section>
     <section id="result-panel" aria-label="結果" hidden><div>
       <h2 id="result-title" class="rule"></h2>
       <div id="result-score"><span id="result-value" class="gold"></span><span id="result-unit"></span></div>
