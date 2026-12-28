@@ -15,11 +15,15 @@
         if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show); else show();
       };
       addEventListener('error', function (e) { var t = e.target; if (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'stylesheet'))) window.__fail('読み込めませんでした。\n通信を確かめて、もう一度お試しください。'); }, true);
-      setTimeout(function () { if (!window.__ready) window.__fail('読み込みに時間がかかっています。\n通信のよい所で、もう一度お試しください。'); }, 60000);
+      // 裏のタブでは読み込みが進まないので、画面が見えているあいだだけ数える。遅れて準備が済んだら、知らせを閉じる
+      var waited = 0, timer = setInterval(function () {
+        if (window.__ready) { clearInterval(timer); if (waited >= 60) document.getElementById('fail').hidden = true; }
+        else if (!document.hidden && ++waited === 60) window.__fail('読み込みに時間がかかっています。\n通信のよい所で、もう一度お試しください。');
+      }, 1000);
     </script>
-    <script type="module" crossorigin src="./assets/index-DUmwtjeD.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/capeSave-zt4C-j09.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-p2Z1U0zM.css">
+    <script type="module" crossorigin src="./assets/index-DKJb8bqw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/capeSave-D_V786hv.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DIi9LPQR.css">
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" /><stop offset=".42" stop-color="#ffe09a" /><stop offset=".62" stop-color="#dc9b41" /><stop offset="1" stop-color="#ffd98a" /></linearGradient><linearGradient id="ruby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa8" /><stop offset=".4" stop-color="#ee2c4e" /><stop offset="1" stop-color="#7c0a24" /></linearGradient></defs></svg>
@@ -52,13 +56,22 @@
       <p class="hint"><span class="best" id="best-cape"></span><span class="tune">曲が流れます</span><a href="./licenses.txt">使用ソフトの著作権表示</a></p>
     </div></main>
     <section id="choice-panel" aria-label="能力の選択" hidden><div><h2 id="choice-title" class="rule"></h2><div id="choice-list"></div></div></section>
-    <section id="lesson-end" aria-label="チュートリアルの終わり" hidden><div>
+    <section id="lesson-end" aria-label="チュートリアルの終わり" hidden><div id="lesson-recap">
       <h2 class="rule">チュートリアル完了</h2>
       <ul>
         <li><span class="mark" data-icon="heart"></span><p><b>体力はハート5つ</b>弾や敵に当たると1つ減り、ためた弾も失う</p></li>
         <li><span class="mark" data-icon="wide"></span><p><b>立ち止まると、マントは閉じる</b>マントの向きに関係なく、当たると傷つく</p></li>
         <li><span class="mark" data-icon="blast"></span><p><b>危ないときは、早めに指を離す</b>投げ返すと、周りの弾も消える</p></li>
         <li><span class="mark" data-icon="bag"></span><p><b>ためるほど、強く、高得点</b>欲張るか、今投げるかを見極める</p></li>
+      </ul>
+      <button id="lesson-next" class="main">次へ</button>
+    </div><div id="lesson-flower" hidden>
+      <h2 class="rule">花と支度</h2>
+      <ul>
+        <li><span class="mark" data-icon="flower"></span><p><b>幕を越えると、花が届く</b>先の演目ほど、多く届く</p></li>
+        <li><span class="mark" data-icon="keep"></span><p><b>花は、倒れてもなくならない</b>途中でやめても、届いた分は残る</p></li>
+        <li><span class="mark" data-icon="heart"></span><p><b>花で「支度」を整える</b>体力や最初に持つ弾が増え、ずっと効く</p></li>
+        <li><span class="mark" data-icon="mask"></span><p><b>支度は「楽屋」で</b>公演が終わったあとの画面から入れる</p></li>
       </ul>
       <button id="lesson-go" class="main">本番の幕を開ける</button>
     </div></section>
@@ -76,7 +89,7 @@
       <p id="result-fps"></p>
     </div></section>
     <section id="shop-panel" aria-label="楽屋" hidden><div>
-      <header id="mirror"><div><h2 class="gold">楽屋</h2><p>支度は、倒れてもずっと残る</p></div><div id="shop-amount"></div></header>
+      <header id="mirror"><div><h2 class="gold">楽屋</h2><p>幕を越えると届く花で、支度を整える。<br />支度は、次の公演からずっと効く</p></div><div id="shop-amount"></div></header>
       <div id="shop-list"></div>
       <div id="shop-foot">
         <p id="stage-label" class="rule">どの演目から始めるか</p>
