@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>AIに3Dゲームを1本作ってもらった。実作業6時間半で分かった、任せられること・任せられないこと</title>
+<meta property="og:title" content="AIに3Dゲームを1本作ってもらった">
+<meta property="og:description" content="実作業6時間半で分かった、任せられること・任せられないこと">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shared-html-library.github.io/bullet-curtain/blog/">
+<meta property="og:image" content="https://shared-html-library.github.io/bullet-curtain/blog/images/01-game.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg: #fcfafb; --ink: #2b1c25; --sub: #75616d; --line: #e4d8df; --soft: #f4ecf0; --red: #a5172f; --brass: #b27a28; --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #180b13; --ink: #f0e4e9; --sub: #b9a2ae; --line: #46303c; --soft: #261420; --red: #ff9a9f; --brass: #e0ad5c; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.9 "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif; overflow-wrap: anywhere; }
+  header { background: #2a0b1c; color: #f9e9d2; border-bottom: 3px solid #c08434; }
+  header div, main { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header div { padding-top: calc(56px + env(safe-area-inset-top)); padding-bottom: 44px; }
+  h1 { margin: 0; font: 700 clamp(27px, 6.4vw, 42px)/1.4 var(--serif); word-break: auto-phrase; text-wrap: balance; }
+  header p { margin: 14px 0 0; font-size: clamp(15px, 3.8vw, 18px); line-height: 1.7; color: #f0c98a; word-break: auto-phrase; text-wrap: balance; }
+  header small { display: block; margin-top: 22px; font-size: 14px; color: #d3b6bf; }
+  main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  h2 { margin: 72px 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--brass); font: 700 clamp(22px, 5.4vw, 28px)/1.45 var(--serif); word-break: auto-phrase; text-wrap: balance; scroll-margin-top: 16px; }
+  h3 { margin: 44px 0 12px; font-size: 19px; line-height: 1.55; word-break: auto-phrase; }
+  p, ul, ol { margin: 0 0 1.2em; }
+  ul, ol { padding-left: 1.4em; } li { margin-bottom: .5em; } li::marker { color: var(--brass); font-weight: 700; }
+  a { color: var(--red); text-underline-offset: 3px; } a:focus-visible, summary:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  code { padding: .1em .35em; border-radius: 4px; background: var(--soft); font: .9em ui-monospace, Consolas, monospace; }
+  details { margin: 32px 0 0; padding: 14px 20px; border: 1px solid var(--line); border-radius: 8px; } summary { cursor: pointer; font-weight: 700; }
+  details ol { margin: 10px 0 4px; font-size: 16px; line-height: 1.6; } details a { color: inherit; }
+  figure { margin: 28px 0; } figure a { display: block; } img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+  figcaption { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--sub); } figcaption span { margin-left: .5em; white-space: nowrap; }
+  .play { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 24px 0; } .play span { font-size: 14px; color: var(--sub); }
+  .play a { padding: 12px 30px; border-radius: 6px; background: #a5172f; color: #fff; font-weight: 700; text-decoration: none; } .play a:hover { background: #86102a; }
+  table { width: 100%; margin: 24px 0; border-collapse: collapse; font-size: 15.5px; line-height: 1.7; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } thead th { background: var(--soft); font-size: 14px; } tbody th { width: 29%; font-weight: 700; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; } h2 { margin-top: 56px; } table { font-size: 15px; } th, td { padding: 10px 8px; } .c2 tbody th { width: 34%; }
+    .c3 thead { display: none; } .c3 tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); } .c3 th, .c3 td { display: block; width: auto; padding: 2px 0; border: 0; }
+    .c3 td::before { content: attr(data-label); display: block; margin-top: 4px; font-size: 13px; color: var(--sub); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>AIに3Dゲームを1本作ってもらった</h1>
+  <p>実作業6時間半で分かった、任せられること・任せられないこと</p>
+  <small>洸 / 2026年12月28日</small>
+</div></header>
+<main>
+<details><summary>目次</summary><ol><li><a href="#s1">はじめに</a></li><li><a href="#s2">Claude Opus 5.6とは</a></li><li><a href="#s3">この記事について</a></li><li><a href="#s4">AIに伝えた条件</a></li><li><a href="#s5">作ったもの</a></li><li><a href="#s6">進め方: いきなり作らせない</a></li><li><a href="#s7">AIが自分で確かめる仕組み</a></li><li><a href="#s8">それでも、人が見ないと分からなかったこと</a></li><li><a href="#s9">「安っぽい」を、直せる言葉にしてもらう</a></li><li><a href="#s10">権利と公開で気をつけたこと</a></li><li><a href="#s11">「それらしいゲーム」から「本物のゲーム」までは、まだ遠い</a></li><li><a href="#s12">これからAIに頼む人へ</a></li><li><a href="#s13">GPT‑6.3 Astraとの比較</a></li><li><a href="#s14">おわりに</a></li></ol></details>
+<h2 id="s1">はじめに</h2>
+<p>どうも、洸です。</p>
+<p>普段はAWSエンジニアとして、現場で業務アプリケーションの開発・構築・維持に携わっています。<br>最近ではAmazon Bedrockを利用して、「企業内で安全に使えるAI基盤」の構築や運用設計などを行っています。<br>AI人材育成等も担当しており、最近の頭の中はAIのことばかりです。</p>
+<p>よく使うAIエージェントは、プライベートがCodex、仕事がClaude Codeといった感じです。</p>
+<p>ゲーム開発については、社内のスマホ向けゲーム開発プロジェクト(こちらはAIを使っていません)の管理に、少し携わっている程度です。過去にもAIでデモのゲームを作ったことはありますが、本格的なゲーム開発に関しては素人です。</p>
+<p>そんな私が今回試したのは、新しいAIモデル「Claude Opus 5.6」です。どこまでできるのかを社内に情報発信したくて、3Dゲームを1本、丸ごと作ってもらうことにしました。</p>
+<h2 id="s2">Claude Opus 5.6とは</h2>
+<p>Claude Opus 5.6は、Anthropic社が2026年12月21日に発表したAIモデルです。<a href="https://www.anthropic.com/claude/opus">公式の紹介</a>をもとに、特徴を簡単にまとめます。</p>
+<ul><li><strong>長い作業が得意:</strong> 複雑なプログラミングや、資料の多い知的作業を、長時間続けて進める用途に向いています</li><li><strong>一度に扱える量が多い:</strong> 最大100万トークンの文章やコードを、まとめて読み込めます(トークンは、AIが文章を扱うときの単位。日本語では、おおまかに1文字が1トークン前後です)</li><li><strong>前のモデルからの進化:</strong> Opus 5.5と同じ価格のまま、画像や空間を理解する力などが伸びたと<a href="https://www.anthropic.com/news/claude-opus-5-6">発表</a>されています</li><li><strong>位置づけ:</strong> 多くの用途で<a href="https://platform.claude.com/docs/en/about-claude/models/overview">最初の選択肢として勧められている</a>モデルです。さらに難しい課題向けに、上位の「Claude Fable 5.2」もあります</li></ul>
+<p>面白いのは、<strong>画像や動画を直接生成するAIではない</strong>ことです。絵が必要なときは、絵を描くプログラムを書きます。今回のゲームの絵も、ほとんどがこの方法で作られています。</p>
+<h3>チャットではなく、AIエージェントとして使う</h3>
+<p>今回は「Claude Code」というツールから使いました。チャットで質問して答えをもらう使い方とは違い、<strong>AIが自分のPCの中でファイルを読み書きし、コマンドを実行し、結果を見て直すところまで進めます。</strong> こうした使い方をするAIを「AIエージェント」と呼びます。自己紹介で触れたCodexも、OpenAI社が出している同じ種類のツールです。</p>
+<p>チャットなら、出てきたコードを自分で貼り付けて動かし、エラーをまた貼り付けて聞き直します。その往復を、AIが自分で回すイメージです。</p>
+<h2 id="s3">この記事について</h2>
+<p>この記事は、Opus 5.6が3Dゲームを作り上げるまでの記録です。うまくいった進め方と、うまくいかなかったことを、作業の記録をもとに紹介します。</p>
+<p>ちなみに、<strong>この記事のベースもOpus 5.6が書いています。</strong> 作業の記録から下書きを作ってもらい、私が感想や指摘を伝えて直していきました。</p>
+<p>できあがったのは、スマホのブラウザーで遊べる、<strong>見下ろし型の3Dアクションゲーム</strong>「バレットカーテン」です。主人公の視点で歩き回るゲームではなく、舞台全体を斜め上から見下ろして遊びます。URLを開けば、アプリの導入もログインもなしで遊べます。</p>
+<p class="play"><a href="https://shared-html-library.github.io/bullet-curtain/">ゲームを遊ぶ</a><span>スマホ縦持ち、音あり推奨</span></p>
+<figure><a href="images/01-game.jpg"><img src="images/01-game.jpg" width="2067" height="927" alt="タイトル画面と、3つの演目、ボス戦の画面"></a><figcaption>タイトル画面と、3つの演目、ボス戦の画面<span>(押すと拡大)</span></figcaption></figure>
+<p>企画、プログラム、3Dの絵、音楽、効果音、テストは、Opus 5.6(以下、AI)が作りました(人体の3Dモデル1点だけは、著作権が放棄された素材を土台にしています)。私がしたのは、遊んで感想を伝えることと、決めることです。私の送ったメッセージは、社内の数人に遊んでもらい始めるまでに65通(選択式の質問への回答2回を除く)、合計約3,900文字で、そのうち21通は「反映する」の4文字でした。</p>
+<p>やってみて一番大きかった学びは、次の2つです。</p>
+<ul><li><strong>AIは「正しく動くか」「読み込みや動作が重くないか」「調整で難しさがどう変わったか」を、自分で測って直せる</strong></li><li><strong>「面白いか」「デザインがダサくないか」「なんか変じゃないか」は、人が見ないと分からない</strong></li></ul>
+<p>なお、この作業の裏では、<strong>GPT‑6.3 Astra(OpenAI社の最新モデル)にも同様の作業を同時進行で頼んでいました。</strong> 作る過程は別の記事にまとめる予定です。この記事ではOpus 5.6で作った分を紹介し、2つを比べた感想を最後に載せます。</p>
+<h3>前提: 目的は「最新AIの実力を試すデモ」</h3>
+<p>このプロジェクトの目的は、売り物になるような本物のゲームを作ることではありません。<strong>最新のAIにどこまでできるのかを試す、デモを作ること</strong>です。そのため、次の2つは省略しています。</p>
+<ul><li><strong>コンテンツの量を増やすこと:</strong> ステージや敵、能力の数は、ひととおり遊べるところで止めています</li><li><strong>細かなゲームバランスの調整:</strong> 難しさは、私が遊んだ感想とAIの自動プレイをもとに、大まかに整えたところまでです</li></ul>
+<h2 id="s4">AIに伝えた条件</h2>
+<p>最初にAIへ伝えたのは、次の4つです。</p>
+<ul><li><strong>低コスト</strong>で作る</li><li><strong>見た目が良い</strong>(3Dが望ましい)</li><li><strong>スマホでも遊びやすい</strong></li><li><strong>良質なプレイ体験</strong>になっている</li></ul>
+<p>その後、次のルールも加えました。</p>
+<ul><li>著作権などの<strong>コンプライアンスを守る</strong></li><li>ツールやソフトは、<strong>信頼できる開発元の無料の物</strong>だけを使う</li><li>素材は、<strong>著作権フリーの物</strong>だけを使う</li></ul>
+<p>どんなゲームにするかは、この時点では指定していません。企画の段階からAIに任せました。</p>
+<h2 id="s5">作ったもの</h2>
+<p>敵の弾をマントでさらい、ためて、まとめて投げ返すゲームです。操作は指1本。滑らせると動き、離すと投げ返します。弾は正面で受けると傷つくので、横へかわして、後ろになびくマントでさらいます。</p>
+<table class="c2"><thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row">制作時間</th><td data-label="内容"><strong>約6時間半</strong>(AIが作業していた時間の合計。2日に分けて実施。私が遊んで確かめた時間、睡眠、離席は含まない)</td></tr><tr><th scope="row">規模</th><td data-label="内容">ゲーム本体は約4,400行(TypeScriptとCSS)。コミットは64回、デプロイは25回</td></tr><tr><th scope="row">中身</th><td data-label="内容">ステージ3つ(ゲーム内では「演目」)、ボス3体、能力の組み合わせで生まれる「合わせ技」6種、曲3つ、チュートリアル</td></tr><tr><th scope="row">技術</th><td data-label="内容">Three.js(3D表示)、TypeScript、Vite(ビルド)、Playwright(ブラウザーの自動テスト)。公開はGitHub Pages</td></tr><tr><th scope="row">滑らかさ</th><td data-label="内容">iPhone 14で平均60fps(1秒間に60回の描画。ほかの機種では未測定)</td></tr><tr><th scope="row">AIの作業量</th><td data-label="内容">コマンドの実行 約530回、ファイルの作成と編集 160回、Webの検索と閲覧 約190回</td></tr><tr><th scope="row">消費トークン</th><td data-label="内容"><strong>約1億6,900万</strong>(社内の数人に遊んでもらい始めるまで。AIが調査などで呼び出した別のAIの分も含む)</td></tr><tr><th scope="row">従量課金(API利用)だった場合の金額</th><td data-label="内容"><strong>約107ドル(約1万7,000円)</strong></td></tr><tr><th scope="row">実際の追加費用</th><td data-label="内容">なし(契約中のClaudeの定額プラン「Team」の範囲内。超過分を課金する設定はオフ)</td></tr></tbody></table>
+<p>トークンの桁が大きいのは、AIが作業を1つ進めるたびに、それまでの会話を最初から読み直すためです。一度読んだ内容は「キャッシュ」として安く再利用され、これが全体の約95%を占めます。AIが実際に書いたのは約160万トークンで、全体の1%ほどでした。</p>
+<p>金額は、<a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude APIの公式料金</a>(2026年12月28日時点)と1ドル約162円で計算した目安です。<strong>企画の調査から公開までを従量課金で動かしたとしても、2万円に届かない計算です。</strong></p>
+<p>この記事の執筆も含めると、公開直前の時点で、合計は約1億9,500万トークン、約119ドル(約1万9,000円)でした。</p>
+<h2 id="s6">進め方: いきなり作らせない</h2>
+<p>最初に頼んだのは、ゲームではなく<strong>進め方の提案</strong>でした。プロの開発手法とAIを使った開発の事例を調べてもらい、次の流れに決めました。</p>
+<ol><li>案を5つ出し、2つに絞る</li><li>試作して、実機で遊んで判定する。だめなら1に戻る</li><li>1つに絞って、人に見せられる品質まで作り込む</li><li>人間が実際にプレイした感想をもとに直す</li></ol>
+<h3>最初の2案は「なにがおもろいん？」でボツにした</h3>
+<p>進め方の提案は、かなり本格的でした。「小さく試作し、面白くなければ捨てる」というプロの考え方まで踏まえていて、最新モデルの進化への期待が高まります。</p>
+<p>ところが、肝心のゲームの企画でつまずきました。<strong>AIが出してくる案は、どれもアート作品のような内容で、ゲームとしての面白さは皆無だったのです。</strong></p>
+<p>試作まで進めたのは、次の2つです。</p>
+<ul><li><strong>案1:</strong> 龍が夜の雲の上を飛び、長い尾で風鈴を灯していく</li><li><strong>案2:</strong> 小さな星が転がり、街の光を集めて大きく育つ</li></ul>
+<figure><a href="images/02-rejected.jpg"><img src="images/02-rejected.jpg" width="1659" height="927" alt="ボツにした2つの試作。龍が雲の上で風鈴を灯すゲームと、星が街の光を集めて育つゲーム" loading="lazy"></a><figcaption>ボツにした2つの試作。龍が雲の上で風鈴を灯すゲームと、星が街の光を集めて育つゲーム<span>(押すと拡大)</span></figcaption></figure>
+<p>絵はきれいで、きちんと動きます。でも、いざプレイしてみると「なにがおもろいん？」とツッコミを入れるレベルでした。風鈴を灯しても、街の光を集めても、「で？」となってしまいます。</p>
+<p>実は試作の前に、プロの企画方法や流行のゲームを調べて、人間の「面白い」を理解するように頼んでいました。AIは調べた内容を9つの基準にまとめ、案も練り直してきました。それでも、いまいち改善されませんでした。<strong>「面白さ」を説明できることと、面白いものを思いつけることは、別のようです。</strong></p>
+<p>企画のつまらなさに落胆しつつも、人間のほうが優れている部分はまだあるのだと、どこか安心もしました。</p>
+<h3>ジャンルを指定したら、一気にまともになった</h3>
+<p>不本意ながら、ジャンルはこちらで指定することにしました。出したお題は<strong>「3Dローグライトアクション」</strong>です。遊ぶたびに展開が変わり、倒れても少しずつ強くなって再挑戦する、アクションゲームのことです。</p>
+<p>これで、内容が一気にまともになりました。新しく出てきた5案は、どれも敵と戦うゲームです。AIが推した2案には、「もう少し欲張るか、ここで引くか」の駆け引きと、能力を選ぶ楽しさもありました。その中から私が選んだのが、「敵の弾をマントでさらって投げ返す」という、今のゲームの原型です。ちなみに、AIの本命は別の案で、これは2番手でした。</p>
+<p>AIは、最初の2案の反省点も挙げてきました。その1つが「面白さを確かめる前に、絵を作り込んだ」です。そこで次は、<strong>単純な形だけで遊びの芯を作り、「もう一度遊びたい」と思えるまで絵を付けない</strong>ことにしました。</p>
+<figure><a href="images/02-progress.jpg"><img src="images/02-progress.jpg" width="1248" height="927" alt="単純な形だけの試作、絵を付けた版、公開中の版" loading="lazy"></a><figcaption>単純な形だけの試作、絵を付けた版、公開中の版<span>(押すと拡大)</span></figcaption></figure>
+<p>①は箱と丸だけの画面ですが、遊んで「もう一度遊びたい」と思えました。絵を付けたのはそのあとです。①から②までは、約1時間でした。</p>
+<p><strong>作るのが速いと、捨てるのも惜しくありません。</strong> AIを使って一番変わったのは、ここかもしれません。</p>
+<h3>記録はファイルに残し、管理はAIに任せる</h3>
+<p>AIが一度に覚えておける量には限りがあり、作業が長くなると、会話の古い部分は要約に置き換えられます。会話だけに頼ると、決めた理由が消えてしまいます。そこで、AIが次のファイルを最初に用意し、作業のたびに更新していきました。</p>
+<table class="c2"><thead><tr><th scope="col">ファイル</th><th scope="col">役割</th></tr></thead><tbody><tr><th scope="row"><code>CLAUDE.md</code></th><td data-label="役割">守るルールと、再開の手順。Claude Codeが作業の開始時に自動で読み込む</td></tr><tr><th scope="row"><code>STATUS.md</code></th><td data-label="役割">今どこまで進んだか。次にやる1件</td></tr><tr><th scope="row"><code>DECISIONS.md</code></th><td data-label="役割">決めたことと、その理由。やめた案も残す</td></tr><tr><th scope="row"><code>features.json</code></th><td data-label="役割">できたことの一覧。確認方法と合否を書く</td></tr><tr><th scope="row"><code>ASSETS.md</code></th><td data-label="役割">素材の出所とライセンス</td></tr></tbody></table>
+<p>効いたのは<code>features.json</code>です。「確認方法で確かめたときだけ合格にする。基準は緩めない」というルールにしたので、AIが「できました」と言って終わるのを防げました。</p>
+<p>たとえば「ボスの登場音に迫力がある」という項目の確認方法は、「ユーザーが実機で聴いて判断する」です。Opus 5.6は音を聴けないので、私が答えるまで不合格のままになります。</p>
+<p><strong>実は、私はこれらのファイルの中身をほとんど見ていません。</strong> 書くのも、読み返すのも、更新するのもAIです。人に見せる資料というより、AIが自分のために付ける作業日誌に近いものです。</p>
+<p>私が確認したのは、主に次の3つだけです。</p>
+<ul><li>遊んでみて、どう感じたか</li><li>どの案や方向で進めるか</li><li>公開やダウンロードをしてよいか</li></ul>
+<p>AIは作業が速いので、すべてを確認しようとすると、人のほうが追いつかなくなります。<strong>人が確認するポイントを最小限に絞り、認知負荷を下げる。</strong> これも大事なことだと感じました。</p>
+<p>ただし、公開のように取り消しにくい操作は、必ず私に確認が来るようにしていました。また、この割り切りは個人で作るデモだからできたことです。<strong>業務のコードやデータを扱うなら、コードレビューや、社内ルールに沿った確認は別に必要です。</strong></p>
+<h2 id="s7">AIが自分で確かめる仕組み</h2>
+<p>AIに任せる範囲を広げられたのは、<strong>AIが自分で結果を確かめる手段</strong>を先に作ったからです。</p>
+<h3>1. AIに遊ばせて、難しさを測る</h3>
+<p>ゲームのルールは、絵とは切り離したプログラムにしました。そのため、画面なしで何十回も早回しで遊べます。「上級者」「反応の遅い初心者」「安全策ばかりの人」「左右に振るだけの人」など、腕前や癖の違う自動プレイを作り、調整のたびに、クリアできた割合を比べました。</p>
+<p>人の感じる難しさとは一致しませんが、変更の影響はよく分かります。たとえば「突進する敵」を増やしすぎると、クリアできる割合が半分ほどに落ちたので、増やす数を減らしました。</p>
+<h3>2. 実際のブラウザーで、毎回テストする</h3>
+<p>ブラウザーを自動で動かすE2Eテストと、ゲームのルールの単体テストを、AIが自分で書いて実行します。最終的に117件になりました。</p>
+<h3>3. 画面は撮って見て、音は数値で測る</h3>
+<p>見た目は、AIがスクリーンショットを撮り、自分で見て直します。音は聴けないので、数値で測ります。「効果音が聞こえにくい」と伝えると、弾をさらう音が曲より約17dB小さい(振幅で7分の1ほど)ことを突き止めて、直してくれました。</p>
+<h2 id="s8">それでも、人が見ないと分からなかったこと</h2>
+<p>ここからは、うまくいかなかった話です。</p>
+<h3>主人公が、2回作り直してもおもちゃだった</h3>
+<figure><a href="images/03-hero.jpg"><img src="images/03-hero.jpg" width="2184" height="927" alt="主人公の3つの版。1回目と2回目はおもちゃに見え、3回目で人らしくなった" loading="lazy"></a><figcaption>主人公の3つの版。1回目と2回目はおもちゃに見え、3回目で人らしくなった<span>(押すと拡大)</span></figcaption></figure>
+<p>このゲームの絵は、ほとんどが既製の画像も3Dモデルも使わず、コードで作られています。舞台や人形はそれで十分でした。ところが、人だけはだめでした。</p>
+<p>「おもちゃ過ぎる」と伝えて作り直しても、まだおもちゃ。3回目はプロの作り方を調べさせました。すると、プロも整った人体を土台にして、その上に衣装や塗りを重ねると分かりました。著作権が放棄された(CC0という表示の)人体モデルを土台にし、衣装と塗りと動きを自作に変えて、ようやく納得できました。</p>
+<p><strong>同じやり方で2回だめなら、やり方そのものを変える。</strong> これが効きました。</p>
+<h3>テストが全部通っていても、マントは逆に回っていた</h3>
+<p>デモがほぼできあがったころ、タイトルから遊び始めるときの動きに違和感がありました。主人公とマントが、逆向きに回っています。</p>
+<p>原因は、体の向きとマントの位置で、角度の増える向きが逆だったことです。途中でマントが背中から最大179度ずれ、体の前を通っていました。</p>
+<p>このとき、114件の自動テストはすべて合格していました。<strong>テストは、調べようと思ったことしか調べません。</strong> 人ならひと目で気づく「なんか変」に、AIは自分では気づきませんでした。指摘したあとは、ずれを数値で再現し、直し、再発を防ぐテストを足すところまで一気に進みました。</p>
+<h3>花が、火花に見えた</h3>
+<figure><a href="images/05-flower.jpg"><img src="images/05-flower.jpg" width="1137" height="927" alt="作り直す前の星形の花と、作り直した後の立体の花" loading="lazy"></a><figcaption>作り直す前の星形の花と、作り直した後の立体の花<span>(押すと拡大)</span></figcaption></figure>
+<p>ごほうびに客席から飛んでくる「花」も同じです。AIにとっては花でも、遊んでいる私には火花に見えました。伝えると、敵の弾と同じ「光る星の記号」で描いていたことが原因だと分かり、花びらと茎のある花に変わりました。</p>
+<h3>AIの説明が間違っていた</h3>
+<p>表示に4.5秒かかった理由を、AIは「主に通信の揺れ」と説明しました。ところが後で測り直すと、ほかの確認と同時に動かしていたせいでした。</p>
+<p>もっともらしい説明でも、<strong>確かめた事実なのか推測なのかを区別させる</strong>ことが大切です。私は最初から「事実と推測を分けて書く」「やっていない確認は、未実施と書く」というルールを渡していました。</p>
+<h2 id="s9">「安っぽい」を、直せる言葉にしてもらう</h2>
+<figure><a href="images/04-ui.jpg"><img src="images/04-ui.jpg" width="1659" height="927" alt="UIを作り直す前と後の、能力選びと結果の画面" loading="lazy"></a><figcaption>UIを作り直す前と後の、能力選びと結果の画面<span>(押すと拡大)</span></figcaption></figure>
+<p>私が伝えたのは「UIが安っぽく感じる」だけです。デザインの用語は使っていません。</p>
+<p>AIはこれを、「単色の角丸の札」「絵記号がない」「文字のハート」「標準の文字だけの画面」という原因に分け、舞台に合わせて「ビロード、真鍮、電球、番付」の4つのモチーフで全画面を作り直しました。</p>
+<p><strong>感想は、専門用語でなくて構いません。</strong> 感じたことをそのまま伝えれば、原因から考えてくれます。</p>
+<h2 id="s10">権利と公開で気をつけたこと</h2>
+<ul><li><strong>素材は自作を優先し、外部の物は著作権が放棄された物だけ</strong>にしました。使ったのは人体モデル1点で、出典もゲーム内に載せています。</li><li><strong>似た作品や特許も調べました。</strong> ただし、AIによる簡易な調査で、法的な保証ではありません。</li><li><strong>公開やダウンロードの前には、必ず確認を求めるルール</strong>にしました。「反映する」が21通もあるのは、このためです。</li><li><strong>公開する版から、テスト用の機能を外しました。</strong> 点検を頼むと、誰でも自動プレイを使える状態だと分かったためです。</li></ul>
+<h2 id="s11">「それらしいゲーム」から「本物のゲーム」までは、まだ遠い</h2>
+<p>実作業6時間半で、それらしいゲームはできました。タイトル画面があり、敵やボスと戦えて、曲が流れ、強化して何度も挑戦できます。</p>
+<p>ただ、<strong>本物のゲームに近づけるには、まだまだやることがたくさんあります。</strong> 思いつくだけでも、これだけ残っています。</p>
+<table class="c3"><thead><tr><th scope="col">項目</th><th scope="col">今の状態</th><th scope="col">本物に近づけるために必要なこと</th></tr></thead><tbody><tr><th scope="row">遊べる量</th><td data-label="今の状態">ステージ3つ、ボス3体</td><td data-label="本物に近づけるために必要なこと">長く遊べるだけのステージ、敵、能力を増やす</td></tr><tr><th scope="row">バランス</th><td data-label="今の状態">大まかに調整</td><td data-label="本物に近づけるために必要なこと">腕前の違う大勢に遊んでもらい、細かく詰める</td></tr><tr><th scope="row">分かりやすさ</th><td data-label="今の状態">チュートリアルを用意</td><td data-label="本物に近づけるために必要なこと">初めての人が、つまずかずに遊べるかを確かめて直す</td></tr><tr><th scope="row">対応機種</th><td data-label="今の状態">iPhone 14で確認</td><td data-label="本物に近づけるために必要なこと">さまざまな機種で、表示、滑らかさ、音を確かめる</td></tr><tr><th scope="row">記録の保存</th><td data-label="今の状態">遊んだブラウザーの中だけ</td><td data-label="本物に近づけるために必要なこと">機種を変えても続きから遊べるようにする</td></tr><tr><th scope="row">権利の確認</th><td data-label="今の状態">AIによる簡易な調査</td><td data-label="本物に近づけるために必要なこと">専門家に確認してもらう</td></tr></tbody></table>
+<p><strong>AIのおかげで「それらしい形」には一気に近づきましたが、そこから先の道のりがなくなったわけではありません。</strong></p>
+<p>今回、デモを1本作っただけでも、「面白い」を形にする難しさを思い知りました。突進する敵を1体増やすだけで難しさが大きく変わり、音の大きさひとつで手ごたえも変わります。普段何気なく遊んでいるゲームは、こうした細かな判断を、気が遠くなるほど積み重ねた先にあるのだと思います。</p>
+<p>しかも、今回AIが参考にしたのは、プロの開発者の方々が公開してくださっている知見です。企画の立て方も、手ごたえの出し方も、キャラクターの作り方も、先人の積み重ねがあったからこそ、短時間でここまで来られました。</p>
+<p><strong>第一線でゲームを作り続けている方々に、心から敬意を表します。</strong></p>
+<h2 id="s12">これからAIに頼む人へ</h2>
+<ol><li><strong>「何を面白いとするか」は、人が決める。</strong> 企画を丸ごと任せず、ジャンルだけでも指定すると、案の質が大きく変わった</li><li><strong>作る前に、進め方と合格の基準を決める。</strong> 「いいものを作って」より、「もう一度遊びたいと思えるまで、絵を付けない」</li><li><strong>AIが自分で確かめる手段を用意する。</strong> テスト、画面の撮影、数値の測定があると、任せられる範囲が広がる</li><li><strong>記録はAIに任せ、人の確認は最小限に絞る。</strong> 人は、感想、方向の決定、取り消しにくい操作の承認に集中する</li><li><strong>感想は、感じたまま伝える。</strong> 良かった点も伝えると、変えてはいけない所が伝わる</li><li><strong>2回直らなければ、やり方を変えさせる。</strong> 「プロのやり方を調べて」が効いた</li><li><strong>最後は、自分の手で触る。</strong> テストが全部通っていても、変なものは変</li></ol>
+<h2 id="s13">GPT‑6.3 Astraとの比較</h2>
+<p><strong>今回のデモ作りに関しては、Opus 5.6のほうが優秀だと感じました。</strong> 現時点で感じている違いは、次の3つです。</p>
+<ul><li><strong>目的から逆算して進める:</strong> 与えられた条件の中で、目的を達成するための最適解を計算しながら進めている印象でした。ブラウザーゲームという、表現が限られる土俵の上で、どうすれば印象の良いデモになるかをよく理解していたように思います。</li><li><strong>人間の感覚への理解が高い:</strong> 「つまらない」「難しい」「わかりにくい」といった感覚的な言葉を伝えたときに、何が問題なのかをくみ取る力は、GPT‑6.3 Astraより高いと感じました。</li><li><strong>少ない指摘で改善が進む:</strong> GPT‑6.3 Astraよりも少ない指摘で、良くなっていきました。</li></ul>
+<p>最初の企画のように、面白さをAIだけで生み出すのはまだ苦手です。それでも、<strong>プライベートではCodexを使っている私が、Claude Codeへの切り替えを検討するほどです。</strong></p>
+<p>なお、この記事の下書きはOpus 5.6が書いていますが、ここの評価は私自身の感想です。今回のデモ作りに限った話で、ほかの作業でも同じ結果になるとは限りません。</p>
+<h2 id="s14">おわりに</h2>
+<p>冒頭で触れたとおり、AIでデモのゲームを作るのは今回が初めてではありません。前回は2026年の5月ごろでした。そのときと比べて感じた違いをまとめます。</p>
+<ul><li><strong>「面白さ」の理解は、相変わらず:</strong> 何も指定しない素の状態では、面白いゲームの案は出てきませんでした。ここは前回と同じ印象です。</li><li><strong>見た目は、かなり良くできるようになった:</strong> デザインやグラフィックは、指示の仕方次第で、品質を大きく引き上げられるようになりました。</li><li><strong>人間の負担が、だいぶ減った:</strong> 前回よりも、ずっと少ない手間で形になりました。</li></ul>
+<p>低コストで、スマホのブラウザーで動くこと。今回のこうした条件では、Opus 5.6の本当の実力を出し切ることはできません。<strong>それでも、大きな進歩を感じました。</strong></p>
+<p>わずか半年ほどで、「どう作るか」はAIにかなり任せられるようになりました。一方で、<strong>「何を面白いとするか」を決めるのは、今も人間の仕事です。</strong></p>
+<p>よければ遊んでみてください。プレイした感想や、この記事へのコメントなどをもらえると、とても嬉しいです。</p>
+<p class="play"><a href="https://shared-html-library.github.io/bullet-curtain/">ゲームを遊ぶ</a><span>スマホ縦持ち、音あり推奨</span></p>
+</main>
+</body>
+</html>
